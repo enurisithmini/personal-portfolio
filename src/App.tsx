@@ -1,15 +1,27 @@
+
+import { Routes, Route } from "react-router-dom";
+
+import MainLayout from "./layouts/MainLayout";
+
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Projects from "./pages/Projects";
+import NotFound from "./pages/NotFound";
+
 function App() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-black">
-      <h1 className="text-6xl font-bold text-purple-500">
-        Enuri Sithmini
-      </h1>
+    <Routes>
+      <Route path="/" element={<MainLayout />}>
+        <Route index element={<Home />} />
 
-      <p className="mt-4 text-xl text-gray-300">
-        Software Engineer | Creative Developer
-      </p>
-    </main>
-  )
+        <Route path="about" element={<About />} />
+
+        <Route path="projects" element={<Projects />} />
+
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
+  );
 }
 
-export default App
+export default App;
